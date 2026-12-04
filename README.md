@@ -15,9 +15,10 @@ SWAR NNUE evaluation; the copyright notices are kept in `LICENSE`.
 
 ## Changes in this entry
 
-- Raised the deterministic node bank from 60M to 100M, which measured 276s for
-  a 24-game practice trial here and kept a 84-second margin under the
-  360-second clock while improving the local result from 0W20D4L to 0W21D3L.
+- Raised the deterministic node bank from 60M to 100M, expanded the
+  transposition table from 64k to 128k entries, and corrected the two-man
+  handicap budget. The 100M/128k build measured 197-224s for a 24-game
+  practice trial here, comfortably under the 360-second clock.
 - Re-packed the source with the sanctioned `makefun compress` so the packed
   `main.py` is byte-for-byte the source in `src.py`.
 - Kept every move deterministic: fixed node budgets, no wall clock, no
