@@ -20,19 +20,21 @@ compact form and repacked with the sanctioned `makefun compress` command.
 - A 10-head SWAR NNUE-style evaluation accumulated in Python big integers and
   evaluated with `math.sumprod` (an exact integer dot product).
 - A 528x528 exact four-versus-four all-kings endgame tablebase.
-- A fixed **65M-node** bank shared across all games. No wall clock, unseeded
-  randomness, model calls or runtime file reads; the engine only talks to
-  `MAKEFUN_ENV_URL`.
+- A fixed **40M-node** bank shared across all games, with each move capped at
+  60,000 nodes so the budget reaches the critical level-8/9 games. No wall
+  clock, unseeded randomness, model calls or runtime file reads; the engine
+  only talks to `MAKEFUN_ENV_URL`.
 
 ## Verification
 
 - `main.py` is 4,054 bytes; the committed snapshot is below 8,192 bytes.
 - The rewrite was compared against the upstream engine for the evaluation,
   tablebase, move generator (including move order) and search at depths 1-3.
-- On the kit's four fixed house seeds 2600-2603 the 65M build scored
-  1656 / 1669 / 1695 / 1664 Elo (mean 1671).
-- The official `grade-local` trial finished, replayed byte for byte, and
-  scored 1652 with 4W / 16D / 4L and no timeout or nondeterministic state.
+- On the kit's four fixed house seeds 2600-2603 the 40M/cap60 build scored
+  1646 / 1609 / 1671 / 1645 Elo (mean 1643).
+- The official `grade-local` worktree trial finished in 163 s, replayed byte
+  for byte, and scored 1675 with 7W / 14D / 3L and no timeout or
+  nondeterministic state.
 - The packed entry was produced by the official compressor from `src.py`.
 
 ## Build
