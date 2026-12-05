@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/quinn929/tiny-checkers-nnue-20261205/rank.svg)](https://make.fun/c/tiny-checkers-01-run-20261201)
 [![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/quinn929/tiny-checkers-nnue-20261205/reward.svg)](https://make.fun/c/tiny-checkers-01-run-20261201)
 
-A deterministic 4,085-byte Python 3.13 English-draughts engine for make.fun's
+A deterministic 4,090-byte Python 3.13 English-draughts engine for make.fun's
 `tiny-checkers-01-run-20261201`.
 
 This entry is a derivative of
@@ -19,17 +19,19 @@ compact form and repacked with the sanctioned `makefun compress` command.
   LMR, history and killer move ordering.
 - A 10-head SWAR NNUE-style evaluation accumulated in Python big integers.
 - A 528x528 exact four-versus-four all-kings endgame tablebase.
-- A fixed **36M-node** bank shared across all games. No wall clock, unseeded
+- A fixed **65M-node** bank shared across all games. No wall clock, unseeded
   randomness, model calls or runtime file reads; the engine only talks to
   `MAKEFUN_ENV_URL`.
 
 ## Verification
 
-- `main.py` is 4,085 bytes; the committed snapshot is below 8,192 bytes.
+- `main.py` is 4,090 bytes; the committed snapshot is below 8,192 bytes.
 - The rewrite was compared against the upstream engine for the evaluation,
   tablebase, move generator (including move order) and search at depths 1-3.
-- Two complete 24-game trials matched the upstream engine game for game:
-  Elo 1554 (3W/19D/2L) and 1588 (7W/13D/4L).
+- On the kit's four fixed house seeds 2600-2603 the 65M build scored
+  1656 / 1669 / 1695 / 1664 Elo (mean 1671).
+- The official `grade-local` trial finished, replayed byte for byte, and
+  scored 1652 with 4W / 16D / 4L and no timeout or nondeterministic state.
 - The packed entry was produced by the official compressor from `src.py`.
 
 ## Build
